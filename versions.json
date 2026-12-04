@@ -1,7 +1,9 @@
 {
   "158.0.8127.108": {
     "win32": "http://dl.google.com/release2/chrome/hhrhvnmgrvjxlyu4w3gwqsjdga_158.0.8127.108/158.0.8127.108_chrome_installer_uncompressed.exe",
-    "win64": "http://dl.google.com/release2/chrome/ix64egnrqwfhwh52e73wysmu5i_158.0.8127.108/158.0.8127.108_chrome_installer_uncompressed.exe"
+    "win64": "http://dl.google.com/release2/chrome/ix64egnrqwfhwh52e73wysmu5i_158.0.8127.108/158.0.8127.108_chrome_installer_uncompressed.exe",
+    "mac_arm64": "http://dl.google.com/release2/chrome/ekyhkb7oireeqydws4kpgklwb4_158.0.8127.108/com-google-chrome_158.0.8127.108_all_acl5xksvn2gskj2qoikykx3764na.crx3",
+    "mac": "http://dl.google.com/release2/chrome/ekyhkb7oireeqydws4kpgklwb4_158.0.8127.108/com-google-chrome_158.0.8127.108_all_acl5xksvn2gskj2qoikykx3764na.crx3"
   },
   "158.0.8127.107": {
     "linux": "http://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_158.0.8127.107-1_amd64.deb",
