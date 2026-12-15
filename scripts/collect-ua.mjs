@@ -352,6 +352,20 @@ async function findAppBundle(root) {
     return undefined;
 }
 
+// A Chrome .app that went through a zip (a CRX3 payload, or an upstream
+// tar.gz repackaged from one) doesn't reliably keep executable bits or valid
+// code signatures on Chrome's nested helper binaries (e.g.
+// Frameworks/.../Helpers/chrome_crashpad_handler), and Apple Silicon's AMFI
+// enforcement refuses to run anything without *some* valid signature — mark
+// everything executable, then ad-hoc sign.
+function makeMacAppRunnable(appPath) {
+    spawnSync('chmod', ['-R', 'a+x', appPath], { stdio: 'inherit' });
+    const resign = spawnSync('codesign', ['--force', '--deep', '--sign', '-', appPath], { stdio: 'inherit' });
+    if (resign.status !== 0) {
+        throw new Error(`ad-hoc codesign failed with status ${resign.status}`);
+    }
+}
+
 async function extractMacSource(filePath, workDir) {
     const destApp = path.join(workDir, 'Google Chrome.app');
     if (filePath.endsWith('.crx3')) {
@@ -374,16 +388,7 @@ async function extractMacSource(filePath, workDir) {
             throw new Error('no .app bundle found in extracted crx3');
         }
         await fs.rename(appPath, destApp);
-        // The zip round-trip through the CRX3 payload doesn't reliably preserve
-        // executable bits or valid code signatures for Chrome's various nested
-        // helper binaries (e.g. Frameworks/.../Helpers/chrome_crashpad_handler),
-        // and Apple Silicon's AMFI enforcement refuses to run anything without
-        // *some* valid signature — mark everything executable, then ad-hoc sign.
-        spawnSync('chmod', ['-R', 'a+x', destApp], { stdio: 'inherit' });
-        const resign = spawnSync('codesign', ['--force', '--deep', '--sign', '-', destApp], { stdio: 'inherit' });
-        if (resign.status !== 0) {
-            throw new Error(`ad-hoc codesign failed with status ${resign.status}`);
-        }
+        makeMacAppRunnable(destApp);
     } else {
         const mountPoint = path.join(workDir, 'mnt');
         await fs.mkdir(mountPoint, { recursive: true });
@@ -457,9 +462,10 @@ async function acquireTier2(platformKey, osKey, version, workDir) {
         return path.join(extractDir, version, 'chrome.exe');
     }
     if (platformKey === 'mac_arm64') {
-        const executablePath = path.join(extractDir, 'Google Chrome.app', 'Contents', 'MacOS', 'Google Chrome');
-        await fs.chmod(executablePath, 0o755);
-        return executablePath;
+        // Upstream packs newer releases from their CRX3, so the same fix-up applies.
+        const appPath = path.join(extractDir, 'Google Chrome.app');
+        makeMacAppRunnable(appPath);
+        return path.join(appPath, 'Contents', 'MacOS', 'Google Chrome');
     }
     const executablePath = path.join(extractDir, version, 'chrome');
     await fs.chmod(executablePath, 0o755);
