@@ -9,7 +9,8 @@
     "mac_arm64": "http://dl.google.com/release2/chrome/cnvbluyxor2zm7npsnwhvlehqi_159.0.8154.107/com-google-chrome_159.0.8154.107_all_ad4k2noq5f7kaakpop3yzydifzgq.crx3"
   },
   "159.0.8154.60": {
-    "mac_arm64": "http://dl.google.com/release2/chrome/acrrez2esq6oioqabdsv23w2ftxq_159.0.8154.60/com-google-chrome_159.0.8154.60_all_adijx536patuw6nnxcyc6ykgxqoa.crx3"
+    "mac_arm64": "http://dl.google.com/release2/chrome/acrrez2esq6oioqabdsv23w2ftxq_159.0.8154.60/com-google-chrome_159.0.8154.60_all_adijx536patuw6nnxcyc6ykgxqoa.crx3",
+    "mac": "http://dl.google.com/release2/chrome/acrrez2esq6oioqabdsv23w2ftxq_159.0.8154.60/com-google-chrome_159.0.8154.60_all_adijx536patuw6nnxcyc6ykgxqoa.crx3"
   },
   "159.0.8154.59": {
     "win32": "http://dl.google.com/release2/chrome/amw3llaqrpzolwj2ohfx5oglly_159.0.8154.59/159.0.8154.59_chrome_installer_uncompressed.exe",
